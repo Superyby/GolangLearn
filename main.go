@@ -4,6 +4,15 @@ import (
 	"fmt"
 )
 
+const pi = 3.14
+const (
+	aa = 'a'
+	bb
+	c
+	d = 111
+	e
+)
+
 func main() {
 	fmt.Println("Hello, World!")
 	var a int = 5
@@ -41,6 +50,33 @@ func main() {
 
 	var username111, _ = getUserInfo()
 	fmt.Println(username111)
+
+	fmt.Println("aa = ", aa)
+	fmt.Println("bb = ", bb)
+	fmt.Println("c = ", c)
+	fmt.Println("d = ", d)
+	fmt.Println("e = ", e)
+
+	const (
+		ccc = iota
+		ddd
+	)
+	fmt.Println(ccc, ddd)
+
+	const (
+		_ = iota // 忽略第一个值
+		one
+		two
+		three
+	)
+	fmt.Println("one:", one, "two:", two, "three:", three)
+
+	const (
+		n1, n2 = iota + 1, iota + 2
+		n3, n4
+		n5, n6
+	)
+	fmt.Println("n1:", n1, "n2:", n2, "n3:", n3, "n4:", n4, "n5:", n5, "n6:", n6)
 }
 func getUserInfo() (string, int) {
 	return "User Info", 42
